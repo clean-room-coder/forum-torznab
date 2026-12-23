@@ -8,14 +8,15 @@ Push these files and the CI `branch-name` job to `main` **before** importing, be
 
 | File                  | Effect                                                                 |
 | --------------------- | ---------------------------------------------------------------------- |
-| `main.json`           | Pull request and passing CI required; squash only; no force push or delete |
+| `main.json`           | Pull request, owner approval and passing CI; squash only; no force push or delete |
 | `branch-names.json`   | Only the prefixes in [CONTRIBUTING](../../CONTRIBUTING.md) can be created |
 | `work-branches.json`  | No force pushes on prefixed branches                                   |
 | `tags-create.json`    | Only repository admins create tags, so only they can release           |
 | `tags-immutable.json` | No one moves or deletes a tag                                          |
 
-`main.json` asks for no approvals, because GitHub doesn't let you approve your own pull request.
-Once there is a second maintainer, set **Required approvals** to 1.
+`main.json` needs one approval, which must come from the owner in [CODEOWNERS](../CODEOWNERS).
+GitHub doesn't let you approve your own pull request, so repository admins can bypass the rule from
+the pull request page. That bypass skips CI too, so check that it passed before you use it.
 
 ## Settings that rulesets don't cover
 
