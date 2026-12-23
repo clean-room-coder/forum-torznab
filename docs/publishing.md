@@ -33,7 +33,10 @@ The download links in the README also need the repository itself to be public.
 ## Later releases
 
 1. Set the new version in `pyproject.toml` and `src/forum_torznab/__init__.py`, then run `uv lock`.
-2. Commit, push, then tag and push `vX.Y.Z` as above.
+2. Merge that change through a pull request, then tag `main` and push `vX.Y.Z` as above.
+
+The [repository rules](../.github/rulesets/README.md) let only admins create tags, and no one can
+move or delete one, so check the version before pushing.
 
 A release tagged `v1.2.3` publishes `1.2.3`, `1.2` and `latest`.
 
