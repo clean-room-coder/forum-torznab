@@ -9,7 +9,8 @@ Nobody pushes to `main` directly; every change arrives as a pull request.
 1. **Fork** the repository. (Maintainers with write access can branch in this repository instead.)
 2. Create a branch from `main` with one of the prefixes below. This applies in forks too.
 3. Commit, push, and open a pull request against `main`.
-4. CI must pass and review comments must be resolved. A maintainer then squash-merges it.
+4. CI must pass, review comments must be resolved and the project owner must approve. The pull
+   request is then squash-merged.
 
 | Prefix      | For                               | Example                    |
 | ----------- | --------------------------------- | -------------------------- |
