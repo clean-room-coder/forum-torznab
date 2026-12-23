@@ -1,0 +1,28 @@
+# docker compose up -d
+# Runs the published image. Settings come from .env (see .env.example); empty values fall back to
+# the app defaults. To build from source instead, add docker-compose.dev.yaml.
+name: forum-torznab
+
+services:
+  forum-torznab:
+    image: ghcr.io/clean-room-coder/forum-torznab:${IMAGE_TAG:-latest}
+    environment:
+      SITE_URL: ${SITE_URL:?set SITE_URL in .env}
+      API_KEY: ${API_KEY:-}
+      MAX_TOPICS: ${MAX_TOPICS:-}
+      CACHE_TTL: ${CACHE_TTL:-}
+      SEARCH_CACHE_TTL: ${SEARCH_CACHE_TTL:-}
+      REQUEST_TIMEOUT: ${REQUEST_TIMEOUT:-}
+      CONCURRENCY: ${CONCURRENCY:-}
+      SEARCH_TIMEOUT: ${SEARCH_TIMEOUT:-}
+      SEEDERS: ${SEEDERS:-}
+      USER_AGENT: ${USER_AGENT:-}
+      LOG_LEVEL: ${LOG_LEVEL:-}
+    ports:
+      - "${PUBLISH_ADDRESS:-127.0.0.1}:${PUBLISH_PORT:-8099}:8099"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

@@ -1,0 +1,8 @@
+# Build from source instead of pulling the published image:
+#   docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up -d --build
+# Only the keys below differ; everything else comes from docker-compose.yaml.
+services:
+  forum-torznab:
+    build: .
+    image: forum-torznab:dev
+    pull_policy: build

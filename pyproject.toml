@@ -1,0 +1,31 @@
+[project]
+name = "forum-torznab"
+version = "1.0.0"
+description = "Lightweight self-hosted Torznab adapter for forum-style sites, for Prowlarr, Radarr and Sonarr"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["torznab", "prowlarr", "radarr", "sonarr", "fastapi"]
+dependencies = [
+    "fastapi>=0.168.4,<0.169",
+    "httpx>=0.29.0,<0.30",
+    "pydantic-settings>=2.16.4,<3",
+    "uvicorn>=0.58.0,<0.59",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Starlette prefers httpx2 for its test client; the app itself uses httpx.
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
