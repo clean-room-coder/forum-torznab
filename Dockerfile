@@ -9,7 +9,7 @@ COPY README.md LICENSE ./
 COPY src ./src
 RUN uv sync --locked --no-dev --no-editable
 
-FROM python:3.14-alpine
+FROM python:3.15-alpine
 # The source label links the published package to the repository
 LABEL org.opencontainers.image.source="https://github.com/clean-room-coder/forum-torznab" \
     org.opencontainers.image.description="Torznab adapter for forum-style sites" \
